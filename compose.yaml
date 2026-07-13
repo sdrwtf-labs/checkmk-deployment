@@ -1,0 +1,21 @@
+services:
+  checkmk:
+    image: checkmk/check-mk-raw:2.3.0-latest
+    container_name: checkmk
+    restart: unless-stopped
+    ports:
+      - "${HOST_PORT:-8080}:5000"
+    tmpfs:
+      - /opt/omd/sites/cmk/tmp:uid=1000,gid=1000
+    dns:
+      - ${LOCAL_DNS}
+    environment:
+      - TZ=${TZ:-Europe/Berlin}
+      - CMK_SITE_ID=cmk
+      - CMK_PASSWORD=${CMK_ADMIN_PASSWORD}
+    volumes:
+      - /etc/localtime:/etc/localtime:ro
+      - checkmk_data:/omd/sites
+
+volumes:
+  checkmk_data:
